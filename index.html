@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Digital Vault | Royce Éternité</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: linear-gradient(135deg, #d4af37 0%, #f9f295 45%, #b38728 70%, #f9f295 100%);
+            --titanium: linear-gradient(135deg, #a1a1a1 0%, #e1e1e1 45%, #7a7a7a 70%, #d1d1d1 100%);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Subtelny szum w tle (Grain Overlay) */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/7/76/Noise_600x600.png');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Kontener główny z efektem Fade-In */
+        .vault-container {
+            text-align: center;
+            z-index: 2;
+            opacity: 0;
+            animation: fadeInPage 3s ease-in forwards;
+        }
+
+        /* Logo z metalicznym gradientem i pulsowaniem */
+        .logo {
+            font-size: 3.5rem;
+            letter-spacing: 0.3em;
+            margin-bottom: 2rem;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.2));
+            animation: breathe 5s ease-in-out infinite;
+            user-select: none;
+        }
+
+        .logo-sub {
+            display: block;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            background: var(--titanium);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 400;
+        }
+
+        /* Styl pola wprowadzania kodu */
+        .input-wrapper {
+            margin-top: 40px;
+            position: relative;
+            width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.5em;
+            outline: none;
+            transition: border-bottom 0.5s ease;
+        }
+
+        input:focus {
+            border-bottom: 1px solid rgba(212, 175, 55, 0.6);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+        }
+
+        /* Animacje */
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.15)); transform: scale(1); }
+            50% { filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.35)); transform: scale(1.02); }
+        }
+
+        /* Efekt potrząsania przy błędzie */
+        .shake {
+            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+
+        /* Responsywność */
+        @media (max-width: 600px) {
+            .logo { font-size: 2rem; }
+            .input-wrapper { width: 80%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vault-container">
+        <div class="logo">
+            ROYCE ÉTERNITÉ
+            <span class="logo-sub">THE DIGITAL VAULT</span>
+        </div>
+
+        <div class="input-wrapper" id="shake-container">
+            <input type="password" id="access-code" placeholder="Enter Access Code" autocomplete
